@@ -11,7 +11,7 @@ import org.springframework.context.annotation.Bean;
 /**
  * 应用基础自动装配
  * @author yangyifan
- * @see org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean 如果
+ * @see org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean 【条件装配】如果有同样的bean就不加载
  */
 public class ApplicationBaseAutoConfiguration {
 

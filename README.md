@@ -7,3 +7,5 @@
 6. 动态线程池
 
 [framework-base.md](frameworks/base/framework-base.md)
+
+[framework-designpattern.md](frameworks/designpattern/framework-designpattern.md)

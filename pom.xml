@@ -13,6 +13,7 @@
         <module>frameworks</module>
         <module>services</module>
         <module>web</module>
+        <module>test</module>
     </modules>
 
     <properties>

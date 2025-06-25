@@ -27,6 +27,11 @@
             <artifactId>daijia-base-spring-boot-starter</artifactId>
             <version>${project.version}</version>
         </dependency>
+        <dependency>
+            <groupId>com.netease.daijia</groupId>
+            <artifactId>daijia-designpattern-spring-boot-starter</artifactId>
+            <version>${project.version}</version>
+        </dependency>
     </dependencies>
 
 </project>

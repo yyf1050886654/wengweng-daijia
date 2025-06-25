@@ -13,6 +13,8 @@
     <packaging>pom</packaging>
     <modules>
         <module>base</module>
+        <module>designpattern</module>
+        <module>convention</module>
     </modules>
 
 </project>
