@@ -1,5 +1,5 @@
 # frameworks_base
-## 条件装配
+## 条件装配[[ApplicationBaseAutoConfiguration.java](src/main/java/com/netease/daijia/framework/starter/bases/config/ApplicationBaseAutoConfiguration.java)]
 
 - @ConditionalOnBean：如果满足注释里的条件就装配，bean可以按class也可以按name，默认是数组{}
 - @ConditionalOnMissingBean：如果有装配了对应的bean就不装配了
@@ -22,7 +22,7 @@ public @interface Conditional {
 
 但是可能会出现问题，这里都实现了aware接口，表示在bean的初始化阶段就会判定条件装配，如果有刻意在bean装入完成后再去装配的就会出现问题。这里有一个先后的问题。解决方法是指定order。
 
-## ApplicationContextHolder
+## IOC容器暴露[[ApplicationContextHolder.java](src/main/java/com/netease/daijia/framework/starter/bases/ApplicationContextHolder.java)]
 
 实现了ApplicationContextAware接口，在类加载的第一步就会通过回调函数将其转化为项目内的静态引用（暴露为静态接口），方便后续获取bean的上下文。
 
@@ -38,7 +38,7 @@ public @interface Conditional {
 > 7. 使用中
 > 8. 销毁：自己定义的DisposableBean以及xml文件定义的destory-method
 
-## ApplicationReadyEvent
+## 自定义启动事件[[ApplicationInitializingEvent.java](src/main/java/com/netease/daijia/framework/starter/bases/init/ApplicationInitializingEvent.java)]
 
 ApplicationReadyEvent仅在容器完全启动时触发一次。一般顺序是：
 - ApplicationStartingEvent  
@@ -53,4 +53,56 @@ ApplicationReadyEvent仅在容器完全启动时触发一次。一般顺序是�
 - 手动刷新ApplicationContext，调用了Application.refresh
 - k8s探针多次试探，这个在实习的时候看到过
 - 存在父子容器
+
+## 单例对象池[[Singleton.java](src/main/java/com/netease/daijia/framework/starter/bases/Singleton.java)]
+
+```java
+/**
+ * 单例对象池，ConcurrentHashMap保证线程安全。因为可能有多个线程同时操作这个对象池的单例对象
+ */
+private static final ConcurrentHashMap<String, Object> SINGLE_OBJECT_POOL = new ConcurrentHashMap<>();
+```
+
+核心就是这个并发安全的map，存的每一个都是对应key的单例对象，这里有两方面单例的保证，其中一个是ConcurrentHashMap本身的并发安全，还有一个是map本身kv的单例性，即使多个线程同时初始化一个对象，但是后续肯定取出的都是同一个。
+
+> 下面这个方法的问题在会生成很多无用对象，是非并发安全的；改进了能解决无用对象的生成问题，保证并发安全，但是由于没有volatile（只能作用于类的成员变量上），无法禁止指令重排序。  
+> Supplier是函数式方法接口，表示的是一个方法，只要重写他的get方法就行，或者用lambda表达式。
+```java
+/**
+ * 根据 key 获取单例对象
+ * 后续的lua脚本都会用到这个
+ * <p> 为空时，通过 supplier 构建单例对象并放入容器
+ */
+public static <T> T get(String key, Supplier<T> supplier) {
+    Object result = SINGLE_OBJECT_POOL.get(key);
+    // 这里局部变量result其实并没有双重校验锁，线程安全是依靠ConcurrentHashMap
+    // 所以当并发高的时候，supplier.get()仍然可能创造出多个对象
+    if (result == null && (result = supplier.get()) != null) {
+        SINGLE_OBJECT_POOL.put(key, result);
+    }
+    return result != null ? (T) result : null;
+}
+/**
+ * 【改进版】双重校验锁
+ * 这里无法用volatile关键词，因此没法防止指令重排序
+ * <p> 为空时，通过 supplier 构建单例对象并放入容器，并且根据targetType进行校验
+ */
+public static <T> T get(String key, Supplier<T> supplier, Class<T> targetType) {
+    Object result = SINGLE_OBJECT_POOL.get(key);
+    if (result == null) {
+        synchronized (SINGLE_OBJECT_POOL) {
+            result = SINGLE_OBJECT_POOL.get(key);
+            if (result == null) {
+                result = supplier.get();
+                if ((targetType.isInstance(result))) {
+                    throw new IllegalStateException("Supplier returned invalid type");
+                }
+                SINGLE_OBJECT_POOL.put(key, result);
+            }
+        }
+    }
+    // 安全转换：运行时类型校验
+    return targetType.isInstance(result) ? targetType.cast(result) : null;
+}
+```
 

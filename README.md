@@ -5,3 +5,5 @@
 4. 分布式id：雪花算法+美团leaf
 5. websocket解决司机抢单后乘客端的消息推送、minio处理上传、腾讯云解锁识别等功能
 6. 动态线程池
+
+[framework-base.md](frameworks/base/framework-base.md)
