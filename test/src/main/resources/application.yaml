@@ -4,4 +4,9 @@ server:
 spring:
   application:
     name: daijia-test-service
+  data:
+    redis:
+      host: 10.7.33.142
+      port: 6379
+      password: yangyifan
 

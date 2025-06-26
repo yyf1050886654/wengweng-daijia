@@ -70,7 +70,7 @@ Optional.ofNullable(user)
 - CommandLineRunner：在bean全部初始化就会执行，相比较于监听ApplicationReadyEvent更早，因为这个事件是在准备接受controller请求前才发布的；但对于责任链模型来说，这两者确实没什么区别，你甚至可以用@PostConstruct来替代。（这里有点问题需要讨论，在[framework-designpattern-remark.md](framework-designpattern-remark.md)）
 - AbstractChainHandler<T> 继承了 Ordered：后续用这个值来比较从而给责任链执行排序，实际上跟springboot本身没什么关系
 - 泛型擦除：我注意到这里public class AbstractChainContext<T> implements CommandLineRunner，泛型会不会影响bean的装载，虽然java在编译的时候会对泛型进行擦除，但是我不清楚springboot有没有保存的功能。于是我试了一下，搞了两条责任链，测试结果确实是只有一个bean。
-
+- 用了前面定义的ApplicationContextHolder，所以责任链组件一定要定义为bean，加上@Component注解
 ```java
 @Autowired
 private AbstractChainContext<PayChainParam> payChainContext;  // 指定不同的泛型

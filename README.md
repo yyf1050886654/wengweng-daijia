@@ -9,3 +9,5 @@
 [framework-base.md](frameworks/base/framework-base.md)
 
 [framework-designpattern.md](frameworks/designpattern/framework-designpattern.md)
+
+[framework-cache.md](frameworks/cache/framework-cache.md)

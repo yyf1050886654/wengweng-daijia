@@ -15,6 +15,8 @@
         <module>base</module>
         <module>designpattern</module>
         <module>convention</module>
+        <module>cache</module>
+        <module>cache</module>
     </modules>
 
 </project>
