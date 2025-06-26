@@ -6,6 +6,7 @@ import com.netease.daijia.framework.starter.cache.RedisTemplateProxy;
 import com.netease.daijia.framework.starter.cache.toolkit.FastJson2Util;
 import com.netease.daijia.framework.starter.designpattern.chain.AbstractChainContext;
 import com.netease.daijia.framework.starter.designpattern.chain.AbstractChainHandler;
+import com.netease.daijia.framework.starter.distributedid.toolkit.SnowflakeIdUtil;
 import com.netease.daijia.test.chain.paychain.PayChainParam;
 import com.netease.daijia.test.chain.refundchain.RefundChainParam;
 import org.junit.jupiter.api.Test;
@@ -68,5 +69,11 @@ public class Tests{
         System.out.println(tes1t.getClass()); // class java.util.ArrayList
         System.out.println(tes1t.get(0).getClass()); // class jdk.proxy1.$Proxy123
 
+    }
+    @Test
+    public void snowflakeTest(){
+        for (int i = 0; i < 100; i++) {
+            System.out.println(SnowflakeIdUtil.nextIdStr());
+        }
     }
 }
