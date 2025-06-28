@@ -6,9 +6,9 @@ spring:
     allow-bean-definition-overriding: true
   application:
     name: daijia-customer${unique-name:}-service
-#  datasource:
-#    driver-class-name: org.apache.shardingsphere.driver.ShardingSphereDriver
-#    url: jdbc:shardingsphere:classpath:shardingsphere-config.yaml
+  datasource:
+    driver-class-name: org.apache.shardingsphere.driver.ShardingSphereDriver
+    url: jdbc:shardingsphere:classpath:shardingsphere-config.yaml
   data:
     redis:
       host: 10.7.33.142

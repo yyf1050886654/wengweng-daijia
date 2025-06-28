@@ -22,7 +22,7 @@ public String doSharding(final Collection<String> availableTargetNames, final Pr
     return ShardingAutoTableAlgorithmUtil.findMatchedTargetName(availableTargetNames, suffix, shardingValue.getDataNodeInfo()).orElse(null);
 }
 ```
-
+> 上面这个仅仅是分库算法，对于shardingValue做了哈希；分表算法定义的是预定义的hash，逻辑同样是shardingValue.getValue()) % shardingCount。
 ### sharding-sphere如何配置
 
 #### 数据库列表配置
@@ -45,6 +45,11 @@ spring:
 ```
 
 #### 分片规则定义
+| **路由目标**  | **配置位置**           | **算法实现**                       | **输出结果**  |
+|-----------|--------------------|--------------------------------|-----------|
+| 数据库（分库）   | `databaseStrategy` | 返回数据库名（如 `ds0`）                | 定位物理数据库实例 |
+| 数据表（分表）   | `tableStrategy`    | 返回表名（如 `t_order_1`）            | 定位物理表     |
+| 库+表（复合策略） | `complex`          | 返回 `数据库.表名`（如 `ds0.t_order_1`） | 完整物理节点定位  |
 分片键选择高频查询字段（如 user_id），避免跨分片查询
 
 算法类型：INLINE：

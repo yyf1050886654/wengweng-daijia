@@ -11,6 +11,11 @@ import lombok.EqualsAndHashCode;
 public class CustomerLoginLogBo extends BaseDO {
 
     /**
+     * 日志分布式id
+     */
+    private Long id;
+
+    /**
      * 客户id
      */
     private Long customerId;

@@ -15,6 +15,11 @@ import lombok.EqualsAndHashCode;
 public class CustomerInfoBo extends BaseDO {
 
     /**
+     * 分布式id
+     */
+    private Long id;
+
+    /**
      * 微信openId
      */
     private String wxOpenId;

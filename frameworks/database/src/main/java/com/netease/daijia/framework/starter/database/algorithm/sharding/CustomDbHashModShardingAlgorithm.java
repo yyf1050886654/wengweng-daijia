@@ -28,7 +28,7 @@ import java.util.Collection;
 import java.util.Properties;
 
 /**
- * 自定义哈希分片算法
+ * 自定义哈希分库算法
  */
 public final class CustomDbHashModShardingAlgorithm implements StandardShardingAlgorithm<Comparable<?>> {
 
@@ -55,7 +55,7 @@ public final class CustomDbHashModShardingAlgorithm implements StandardShardingA
     }
 
     /**
-     *
+     * 分库算法
      * @param availableTargetNames 数据库名列表
      * @param shardingValue 分片算法的动态输入参数，在 SQL 执行时由 ShardingSphere 解析生成，包含分片键的实时取值和上下文
      * @return 匹配的数据库名

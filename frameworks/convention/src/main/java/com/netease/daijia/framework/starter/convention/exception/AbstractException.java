@@ -1,6 +1,7 @@
 package com.netease.daijia.framework.starter.convention.exception;
 
 import com.netease.daijia.framework.starter.convention.errorCode.IErrorCode;
+import lombok.Getter;
 import org.springframework.util.StringUtils;
 
 import java.util.Optional;
@@ -13,6 +14,7 @@ import java.util.Optional;
  * @see ServiceException
  * @author yangyifan
  */
+@Getter
 public abstract class AbstractException extends RuntimeException{
      public final String errorCode;
      public final String errorMessage;
