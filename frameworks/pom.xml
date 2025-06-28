@@ -17,6 +17,7 @@
         <module>convention</module>
         <module>cache</module>
         <module>distributedid</module>
+        <module>database</module>
     </modules>
 
 </project>

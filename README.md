@@ -11,3 +11,7 @@
 [framework-designpattern.md](frameworks/designpattern/framework-designpattern.md)
 
 [framework-cache.md](frameworks/cache/framework-cache.md)
+
+[framework-distributedid.md](frameworks/distributedid/framework-distributedid.md)
+
+[framework-database.md](frameworks/database/framework-database.md)
