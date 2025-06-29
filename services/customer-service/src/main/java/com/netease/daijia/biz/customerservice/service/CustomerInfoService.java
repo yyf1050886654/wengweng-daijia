@@ -2,11 +2,11 @@ package com.netease.daijia.biz.customerservice.service;
 
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.netease.daijia.biz.customerservice.dao.bo.CustomerInfoBo;
+import com.netease.daijia.biz.customerservice.dao.entity.CustomerInfoDO;
 import com.netease.daijia.biz.customerservice.dto.req.UpdateWxPhoneFormReq;
 import com.netease.daijia.biz.customerservice.dto.resp.CustomerLoginResp;
 
-public interface CustomerInfoService extends IService<CustomerInfoBo> {
+public interface CustomerInfoService extends IService<CustomerInfoDO> {
 
     /**
      * 微信小程序登录接口

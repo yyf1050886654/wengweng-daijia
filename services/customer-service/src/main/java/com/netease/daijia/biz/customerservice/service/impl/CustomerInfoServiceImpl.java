@@ -6,8 +6,8 @@ import cn.binarywang.wx.miniapp.bean.WxMaPhoneNumberInfo;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.netease.daijia.biz.customerservice.dao.bo.CustomerInfoBo;
-import com.netease.daijia.biz.customerservice.dao.bo.CustomerLoginLogBo;
+import com.netease.daijia.biz.customerservice.dao.entity.CustomerInfoDO;
+import com.netease.daijia.biz.customerservice.dao.entity.CustomerLoginLogDO;
 import com.netease.daijia.biz.customerservice.dao.mapper.CustomerInfoMapper;
 import com.netease.daijia.biz.customerservice.dao.mapper.CustomerLoginLogMapper;
 import com.netease.daijia.biz.customerservice.dto.req.UpdateWxPhoneFormReq;
@@ -25,7 +25,7 @@ import org.springframework.util.StringUtils;
 @Slf4j
 @Service
 @RequiredArgsConstructor
-public class CustomerInfoServiceImpl extends ServiceImpl<CustomerInfoMapper, CustomerInfoBo> implements CustomerInfoService {
+public class CustomerInfoServiceImpl extends ServiceImpl<CustomerInfoMapper, CustomerInfoDO> implements CustomerInfoService {
 
     private final WxMaService wxMaService;
     private final CustomerInfoMapper customerInfoMapper;
@@ -46,13 +46,13 @@ public class CustomerInfoServiceImpl extends ServiceImpl<CustomerInfoMapper, Cus
         //2 根据openid查询数据库表，判断是否第一次登录
         //如果openid不存在返回null，如果存在返回一条记录
         //select * from customer_info ci where ci.wx_open_id = ''
-        LambdaQueryWrapper<CustomerInfoBo> wrapper = new LambdaQueryWrapper<>();
-        wrapper.eq(CustomerInfoBo::getWxOpenId,openid);
-        CustomerInfoBo customerInfo = customerInfoMapper.selectOne(wrapper);
+        LambdaQueryWrapper<CustomerInfoDO> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(CustomerInfoDO::getWxOpenId,openid);
+        CustomerInfoDO customerInfo = customerInfoMapper.selectOne(wrapper);
 
         //3 如果第一次登录，添加信息到用户表
         if(customerInfo == null) {
-            customerInfo = new CustomerInfoBo();
+            customerInfo = new CustomerInfoDO();
             // 雪花算法分布式id
             customerInfo.setId(SnowflakeIdUtil.nextId());
             customerInfo.setNickname(String.valueOf(System.currentTimeMillis()));
@@ -62,7 +62,7 @@ public class CustomerInfoServiceImpl extends ServiceImpl<CustomerInfoMapper, Cus
         }
 
         //4 记录登录日志信息
-        CustomerLoginLogBo customerLoginLog = new CustomerLoginLogBo();
+        CustomerLoginLogDO customerLoginLog = new CustomerLoginLogDO();
         // 雪花算法分布式id
         customerLoginLog.setId(SnowflakeIdUtil.nextId());
         customerLoginLog.setCustomerId(customerInfo.getId());
@@ -76,7 +76,7 @@ public class CustomerInfoServiceImpl extends ServiceImpl<CustomerInfoMapper, Cus
     @Override
     public CustomerLoginResp getCustomerInfo(Long customerId) {
         //1 根据用户id查询用户信息
-        CustomerInfoBo customerInfo = customerInfoMapper.selectById(customerId);
+        CustomerInfoDO customerInfo = customerInfoMapper.selectById(customerId);
 
         //2 封装到CustomerLoginVo
         CustomerLoginResp customerLoginVo = new CustomerLoginResp();
@@ -100,7 +100,7 @@ public class CustomerInfoServiceImpl extends ServiceImpl<CustomerInfoMapper, Cus
 
             //更新用户信息
             Long customerId = updateWxPhoneForm.getCustomerId();
-            CustomerInfoBo customerInfo = customerInfoMapper.selectById(customerId);
+            CustomerInfoDO customerInfo = customerInfoMapper.selectById(customerId);
             customerInfo.setPhone(phoneNumber);
             customerInfoMapper.updateById(customerInfo);
 
@@ -112,9 +112,9 @@ public class CustomerInfoServiceImpl extends ServiceImpl<CustomerInfoMapper, Cus
 
     @Override
     public String getCustomerOpenId(Long customerId) {
-        LambdaQueryWrapper<CustomerInfoBo> wrapper = new LambdaQueryWrapper<>();
-        wrapper.eq(CustomerInfoBo::getId,customerId);
-        CustomerInfoBo customerInfo = customerInfoMapper.selectOne(wrapper);
+        LambdaQueryWrapper<CustomerInfoDO> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(CustomerInfoDO::getId,customerId);
+        CustomerInfoDO customerInfo = customerInfoMapper.selectOne(wrapper);
         return customerInfo.getWxOpenId();
     }
 

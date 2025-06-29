@@ -1,4 +1,4 @@
-package com.netease.daijia.biz.customerservice.dao.bo;
+package com.netease.daijia.biz.customerservice.dao.entity;
 
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.netease.daijia.framework.starter.database.base.BaseDO;
@@ -12,7 +12,7 @@ import lombok.EqualsAndHashCode;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @TableName("customer_info")
-public class CustomerInfoBo extends BaseDO {
+public class CustomerInfoDO extends BaseDO {
 
     /**
      * 分布式id

@@ -1,6 +1,6 @@
 package com.netease.daijia.biz.customerservice;
 
-import com.netease.daijia.biz.customerservice.dao.bo.CustomerInfoBo;
+import com.netease.daijia.biz.customerservice.dao.entity.CustomerInfoBo;
 import com.netease.daijia.biz.customerservice.dao.mapper.CustomerInfoMapper;
 import com.netease.daijia.framework.starter.distributedid.toolkit.SnowflakeIdUtil;
 import org.junit.jupiter.api.Test;
