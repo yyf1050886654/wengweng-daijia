@@ -16,4 +16,6 @@
 
 [framework-database.md](frameworks/database/framework-database.md)
 
+[framework-idempotent.md](frameworks/idempotent/framework-idempotent.md)
+
 [service-customer.md](services/customer-service/service-customer.md)
