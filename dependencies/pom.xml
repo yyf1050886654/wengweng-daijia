@@ -23,7 +23,7 @@
         <hutool-all.version>5.8.27</hutool-all.version>
         <redisson.version>3.21.3</redisson.version>
         <guava.version>30.0-jre</guava.version>
-        <xxl-job.version>2.3.1</xxl-job.version>
+        <xxl-job.version>2.4.0</xxl-job.version>
         <alipay-sdk-java.version>4.38.10.ALL</alipay-sdk-java.version>
         <rocketmq-spring-boot-starter.version>2.2.3</rocketmq-spring-boot-starter.version>
         <transmittable-thread-local.version>2.14.2</transmittable-thread-local.version>
@@ -35,6 +35,7 @@
         <cos_api.version>5.6.155</cos_api.version>
         <knife4j.version>4.1.0</knife4j.version>
         <fastjson.version>2.0.41</fastjson.version>
+        <wxpay.version>0.2.11</wxpay.version>
     </properties>
 
     <dependencyManagement>
@@ -207,6 +208,12 @@
                 <groupId>com.alibaba</groupId>
                 <artifactId>fastjson</artifactId>
                 <version>${fastjson.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.github.wechatpay-apiv3</groupId>
+                <artifactId>wechatpay-java</artifactId>
+                <version>${wxpay.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
