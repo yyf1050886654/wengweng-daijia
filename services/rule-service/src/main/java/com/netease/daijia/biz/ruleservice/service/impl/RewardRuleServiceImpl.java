@@ -1,9 +1,9 @@
 package com.netease.daijia.biz.ruleservice.service.impl;
 
-import com.netease.daijia.biz.ruleservice.dto.req.RewardRuleRequest;
-import com.netease.daijia.biz.ruleservice.dto.req.RewardRuleRequestForm;
-import com.netease.daijia.biz.ruleservice.dto.resp.RewardRuleResponse;
-import com.netease.daijia.biz.ruleservice.dto.resp.RewardRuleResponseVo;
+import com.netease.daijia.framework.starter.common.model.form.rules.RewardRuleRequest;
+import com.netease.daijia.framework.starter.common.model.form.rules.RewardRuleRequestForm;
+import com.netease.daijia.framework.starter.common.model.vo.rules.RewardRuleResponse;
+import com.netease.daijia.framework.starter.common.model.vo.rules.RewardRuleResponseVo;
 import com.netease.daijia.biz.ruleservice.service.RewardRuleService;
 import com.netease.daijia.biz.ruleservice.utils.DroolsHelper;
 import lombok.extern.slf4j.Slf4j;

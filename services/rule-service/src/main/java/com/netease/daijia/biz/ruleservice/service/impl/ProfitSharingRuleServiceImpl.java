@@ -1,10 +1,9 @@
 package com.netease.daijia.biz.ruleservice.service.impl;
 
-import com.netease.daijia.biz.ruleservice.dao.mapper.ProfitSharingRuleMapper;
-import com.netease.daijia.biz.ruleservice.dto.req.ProfitsharingRuleRequest;
-import com.netease.daijia.biz.ruleservice.dto.req.ProfitSharingRuleRequestForm;
-import com.netease.daijia.biz.ruleservice.dto.resp.ProfitSharingRuleResponse;
-import com.netease.daijia.biz.ruleservice.dto.resp.ProfitSharingRuleResponseVo;
+import com.netease.daijia.framework.starter.common.model.form.rules.ProfitSharingRuleRequest;
+import com.netease.daijia.framework.starter.common.model.form.rules.ProfitSharingRuleRequestForm;
+import com.netease.daijia.framework.starter.common.model.vo.rules.ProfitSharingRuleResponse;
+import com.netease.daijia.framework.starter.common.model.vo.rules.ProfitSharingRuleResponseVo;
 import com.netease.daijia.biz.ruleservice.service.ProfitSharingRuleService;
 import com.netease.daijia.biz.ruleservice.utils.DroolsHelper;
 import lombok.RequiredArgsConstructor;
@@ -24,7 +23,7 @@ public class ProfitSharingRuleServiceImpl implements ProfitSharingRuleService {
     @Override
     public ProfitSharingRuleResponseVo calculateOrderProfitSharingFee(ProfitSharingRuleRequestForm profitsharingRuleRequestForm) {
         //传入参数对象封装
-        ProfitsharingRuleRequest profitsharingRuleRequest = new ProfitsharingRuleRequest();
+        ProfitSharingRuleRequest profitsharingRuleRequest = new ProfitSharingRuleRequest();
         profitsharingRuleRequest.setOrderAmount(profitsharingRuleRequestForm.getOrderAmount());
         profitsharingRuleRequest.setOrderNum(profitsharingRuleRequestForm.getOrderNum());
 

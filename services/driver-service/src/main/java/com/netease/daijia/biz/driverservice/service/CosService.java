@@ -1,6 +1,6 @@
 package com.netease.daijia.biz.driverservice.service;
 
-import com.netease.daijia.biz.driverservice.dto.resp.CosUploadVo;
+import com.netease.daijia.framework.starter.common.model.vo.driver.CosUploadVo;
 import org.springframework.web.multipart.MultipartFile;
 
 public interface CosService {

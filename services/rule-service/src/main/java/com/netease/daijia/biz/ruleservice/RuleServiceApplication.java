@@ -7,7 +7,7 @@ import org.springframework.cloud.openfeign.EnableFeignClients;
 
 /**
  * @author yangyifan
- * @description
+ * @description 规则引擎服务启动器
  * @date 2025/7/20 13:53
  */
 @SpringBootApplication

@@ -2,8 +2,8 @@ package com.netease.daijia.biz.driverservice.service.impl;
 
 
 import com.netease.daijia.biz.driverservice.config.TencentCloudProperties;
-import com.netease.daijia.biz.driverservice.dto.resp.TextAuditingVo;
 import com.netease.daijia.biz.driverservice.service.CiService;
+import com.netease.daijia.framework.starter.common.model.vo.order.TextAuditingVo;
 import com.qcloud.cos.COSClient;
 import com.qcloud.cos.ClientConfig;
 import com.qcloud.cos.auth.BasicCOSCredentials;
@@ -12,7 +12,6 @@ import com.qcloud.cos.http.HttpProtocol;
 import com.qcloud.cos.model.ciModel.auditing.*;
 import com.qcloud.cos.region.Region;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 

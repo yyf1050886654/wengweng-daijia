@@ -1,7 +1,7 @@
 package com.netease.daijia.biz.ruleservice.controller;
 
-import com.netease.daijia.biz.ruleservice.dto.req.RewardRuleRequestForm;
-import com.netease.daijia.biz.ruleservice.dto.resp.RewardRuleResponseVo;
+import com.netease.daijia.framework.starter.common.model.form.rules.RewardRuleRequestForm;
+import com.netease.daijia.framework.starter.common.model.vo.rules.RewardRuleResponseVo;
 import com.netease.daijia.biz.ruleservice.service.RewardRuleService;
 import com.netease.daijia.framework.starter.convention.result.Result;
 import io.swagger.v3.oas.annotations.Operation;

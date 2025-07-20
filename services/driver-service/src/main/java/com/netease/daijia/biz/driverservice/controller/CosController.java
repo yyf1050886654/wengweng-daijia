@@ -1,6 +1,6 @@
 package com.netease.daijia.biz.driverservice.controller;
 
-import com.netease.daijia.biz.driverservice.dto.resp.CosUploadVo;
+import com.netease.daijia.framework.starter.common.model.vo.driver.CosUploadVo;
 import com.netease.daijia.biz.driverservice.service.CosService;
 import com.netease.daijia.framework.starter.convention.result.Result;
 import io.swagger.v3.oas.annotations.Operation;

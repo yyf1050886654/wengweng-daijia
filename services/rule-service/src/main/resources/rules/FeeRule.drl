@@ -1,11 +1,11 @@
 //package对应的不一定是真正的目录，可以任意写com.abc，同一个包下的drl文件可以相互访问
 package  com.atguigu.daijia
 
-import com.netease.daijia.biz.ruleservice.dto.req.FeeRuleRequest;
+import com.netease.daijia.framework.starter.common.model.form.rules.FeeRuleRequest;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-global com.netease.daijia.biz.ruleservice.dto.resp.FeeRuleResponse feeRuleResponse;
+global com.netease.daijia.framework.starter.common.model.vo.rules.FeeRuleResponse feeRuleResponse;
 
 /**
 1.起步价

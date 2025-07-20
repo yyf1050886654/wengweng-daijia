@@ -1,7 +1,7 @@
 package com.netease.daijia.biz.ruleservice.controller;
 
-import com.netease.daijia.biz.ruleservice.dto.req.FeeRuleRequestForm;
-import com.netease.daijia.biz.ruleservice.dto.resp.FeeRuleResponseVo;
+import com.netease.daijia.framework.starter.common.model.form.rules.FeeRuleRequestForm;
+import com.netease.daijia.framework.starter.common.model.vo.rules.FeeRuleResponseVo;
 import com.netease.daijia.biz.ruleservice.service.FeeRuleService;
 import com.netease.daijia.framework.starter.convention.result.Result;
 import io.swagger.v3.oas.annotations.Operation;

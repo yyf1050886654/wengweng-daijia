@@ -1,7 +1,7 @@
 package com.netease.daijia.biz.driverservice.service.impl;
 
 import com.netease.daijia.biz.driverservice.config.TencentCloudProperties;
-import com.netease.daijia.biz.driverservice.dto.resp.CosUploadVo;
+import com.netease.daijia.framework.starter.common.model.vo.driver.CosUploadVo;
 import com.netease.daijia.biz.driverservice.service.CiService;
 import com.netease.daijia.biz.driverservice.service.CosService;
 import com.netease.daijia.framework.starter.convention.exception.ServiceException;
@@ -17,7 +17,6 @@ import com.qcloud.cos.region.Region;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.joda.time.DateTime;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;

@@ -1,6 +1,6 @@
 package com.netease.daijia.biz.driverservice.controller;
 
-import com.netease.daijia.biz.driverservice.dto.req.TransferForm;
+import com.netease.daijia.framework.starter.common.model.form.driver.TransferForm;
 import com.netease.daijia.biz.driverservice.service.DriverAccountService;
 import com.netease.daijia.framework.starter.convention.result.Result;
 import io.swagger.v3.oas.annotations.Operation;

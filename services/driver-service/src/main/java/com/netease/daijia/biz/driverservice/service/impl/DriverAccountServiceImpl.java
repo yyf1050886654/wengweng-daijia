@@ -2,16 +2,15 @@ package com.netease.daijia.biz.driverservice.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.netease.daijia.biz.driverservice.dao.entity.DriverAccount;
-import com.netease.daijia.biz.driverservice.dao.entity.DriverAccountDetail;
-import com.netease.daijia.biz.driverservice.dao.mapper.DriverAccountDetailMapper;
-import com.netease.daijia.biz.driverservice.dao.mapper.DriverAccountMapper;
-import com.netease.daijia.biz.driverservice.dto.req.TransferForm;
+import com.netease.daijia.framework.starter.common.model.entity.driver.DriverAccount;
+import com.netease.daijia.framework.starter.common.model.entity.driver.DriverAccountDetail;
+import com.netease.daijia.biz.driverservice.mapper.DriverAccountDetailMapper;
+import com.netease.daijia.biz.driverservice.mapper.DriverAccountMapper;
+import com.netease.daijia.framework.starter.common.model.form.driver.TransferForm;
 import com.netease.daijia.biz.driverservice.service.DriverAccountService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 @Slf4j

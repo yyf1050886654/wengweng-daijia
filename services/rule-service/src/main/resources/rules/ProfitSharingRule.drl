@@ -1,11 +1,11 @@
 //package对应的不一定是真正的目录，可以任意写com.abc，同一个包下的drl文件可以相互访问
 package  com.atguigu.daijia
 
-import com.netease.daijia.biz.ruleservice.dto.req.ProfitsharingRuleRequest;
+import com.netease.daijia.framework.starter.common.model.form.rules.ProfitSharingRuleRequest;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-global com.netease.daijia.biz.ruleservice.dto.resp.ProfitSharingRuleResponse profitsharingRuleResponse;
+global com.netease.daijia.framework.starter.common.model.vo.rules.ProfitSharingRuleResponse profitsharingRuleResponse;
 //支付微信平台费率：0.6%
 //global BigDecimal paymentRate = new BigDecimal(0.006);
 /**

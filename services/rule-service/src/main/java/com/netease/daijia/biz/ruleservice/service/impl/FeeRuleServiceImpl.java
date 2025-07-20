@@ -1,10 +1,10 @@
 package com.netease.daijia.biz.ruleservice.service.impl;
 
 import cn.hutool.core.date.DateTime;
-import com.netease.daijia.biz.ruleservice.dto.req.FeeRuleRequest;
-import com.netease.daijia.biz.ruleservice.dto.req.FeeRuleRequestForm;
-import com.netease.daijia.biz.ruleservice.dto.resp.FeeRuleResponse;
-import com.netease.daijia.biz.ruleservice.dto.resp.FeeRuleResponseVo;
+import com.netease.daijia.framework.starter.common.model.form.rules.FeeRuleRequest;
+import com.netease.daijia.framework.starter.common.model.form.rules.FeeRuleRequestForm;
+import com.netease.daijia.framework.starter.common.model.vo.rules.FeeRuleResponse;
+import com.netease.daijia.framework.starter.common.model.vo.rules.FeeRuleResponseVo;
 import com.netease.daijia.biz.ruleservice.service.FeeRuleService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

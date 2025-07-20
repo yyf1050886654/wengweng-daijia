@@ -1,7 +1,7 @@
 package com.netease.daijia.biz.driverservice.service;
 
-import com.netease.daijia.biz.driverservice.dto.resp.DriverLicenseOcrVo;
-import com.netease.daijia.biz.driverservice.dto.resp.IdCardOcrVo;
+import com.netease.daijia.framework.starter.common.model.vo.driver.DriverLicenseOcrVo;
+import com.netease.daijia.framework.starter.common.model.vo.driver.IdCardOcrVo;
 import org.springframework.web.multipart.MultipartFile;
 
 public interface OcrService {

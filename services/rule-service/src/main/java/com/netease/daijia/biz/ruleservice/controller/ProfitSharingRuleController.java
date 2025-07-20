@@ -1,7 +1,7 @@
 package com.netease.daijia.biz.ruleservice.controller;
 
-import com.netease.daijia.biz.ruleservice.dto.req.ProfitSharingRuleRequestForm;
-import com.netease.daijia.biz.ruleservice.dto.resp.ProfitSharingRuleResponseVo;
+import com.netease.daijia.framework.starter.common.model.form.rules.ProfitSharingRuleRequestForm;
+import com.netease.daijia.framework.starter.common.model.vo.rules.ProfitSharingRuleResponseVo;
 import com.netease.daijia.biz.ruleservice.service.ProfitSharingRuleService;
 import com.netease.daijia.framework.starter.convention.result.Result;
 import io.swagger.v3.oas.annotations.Operation;

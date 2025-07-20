@@ -1,7 +1,6 @@
 package com.netease.daijia.biz.driverservice.service;
 
-
-import com.netease.daijia.biz.driverservice.dto.resp.TextAuditingVo;
+import com.netease.daijia.framework.starter.common.model.vo.order.TextAuditingVo;
 
 public interface CiService {
 

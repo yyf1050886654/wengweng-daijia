@@ -2,9 +2,9 @@ package com.netease.daijia.biz.driverservice.service.impl;
 
 import com.alibaba.nacos.common.codec.Base64;
 import com.netease.daijia.biz.driverservice.config.TencentCloudProperties;
-import com.netease.daijia.biz.driverservice.dto.resp.CosUploadVo;
-import com.netease.daijia.biz.driverservice.dto.resp.DriverLicenseOcrVo;
-import com.netease.daijia.biz.driverservice.dto.resp.IdCardOcrVo;
+import com.netease.daijia.framework.starter.common.model.vo.driver.CosUploadVo;
+import com.netease.daijia.framework.starter.common.model.vo.driver.DriverLicenseOcrVo;
+import com.netease.daijia.framework.starter.common.model.vo.driver.IdCardOcrVo;
 import com.netease.daijia.biz.driverservice.service.CosService;
 import com.netease.daijia.biz.driverservice.service.OcrService;
 import com.netease.daijia.framework.starter.convention.exception.ServiceException;

@@ -1,12 +1,12 @@
 package com.netease.daijia.biz.driverservice.controller;
 
 
-import com.netease.daijia.biz.driverservice.dao.entity.DriverSet;
-import com.netease.daijia.biz.driverservice.dto.req.DriverFaceModelForm;
-import com.netease.daijia.biz.driverservice.dto.req.UpdateDriverAuthInfoForm;
-import com.netease.daijia.biz.driverservice.dto.resp.DriverAuthInfoVo;
-import com.netease.daijia.biz.driverservice.dto.resp.DriverInfoVo;
-import com.netease.daijia.biz.driverservice.dto.resp.DriverLoginVo;
+import com.netease.daijia.framework.starter.common.model.entity.driver.DriverSet;
+import com.netease.daijia.framework.starter.common.model.form.driver.DriverFaceModelForm;
+import com.netease.daijia.framework.starter.common.model.form.driver.UpdateDriverAuthInfoForm;
+import com.netease.daijia.framework.starter.common.model.vo.driver.DriverAuthInfoVo;
+import com.netease.daijia.framework.starter.common.model.vo.driver.DriverInfoVo;
+import com.netease.daijia.framework.starter.common.model.vo.driver.DriverLoginVo;
 import com.netease.daijia.biz.driverservice.service.DriverInfoService;
 import com.netease.daijia.framework.starter.convention.result.Result;
 import io.swagger.v3.oas.annotations.Operation;

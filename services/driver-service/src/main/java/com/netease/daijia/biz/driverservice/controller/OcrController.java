@@ -1,7 +1,7 @@
 package com.netease.daijia.biz.driverservice.controller;
 
-import com.netease.daijia.biz.driverservice.dto.resp.DriverLicenseOcrVo;
-import com.netease.daijia.biz.driverservice.dto.resp.IdCardOcrVo;
+import com.netease.daijia.framework.starter.common.model.vo.driver.DriverLicenseOcrVo;
+import com.netease.daijia.framework.starter.common.model.vo.driver.IdCardOcrVo;
 import com.netease.daijia.biz.driverservice.service.OcrService;
 import com.netease.daijia.framework.starter.convention.result.Result;
 import io.swagger.v3.oas.annotations.Operation;

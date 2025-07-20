@@ -1,13 +1,12 @@
 package com.netease.daijia.biz.customerservice.controller;
 
-import com.netease.daijia.biz.customerservice.dto.req.UpdateWxPhoneForm;
-import com.netease.daijia.biz.customerservice.dto.resp.CustomerLoginVo;
 import com.netease.daijia.biz.customerservice.service.CustomerInfoService;
+import com.netease.daijia.framework.starter.common.model.form.customer.UpdateWxPhoneForm;
+import com.netease.daijia.framework.starter.common.model.vo.customer.CustomerLoginVo;
 import com.netease.daijia.framework.starter.convention.result.Result;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 @Slf4j

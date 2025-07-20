@@ -1,7 +1,7 @@
 package com.netease.daijia.biz.driverservice.controller;
 
-import com.netease.daijia.biz.driverservice.dto.resp.TextAuditingVo;
 import com.netease.daijia.biz.driverservice.service.CiService;
+import com.netease.daijia.framework.starter.common.model.vo.order.TextAuditingVo;
 import com.netease.daijia.framework.starter.convention.result.Result;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
