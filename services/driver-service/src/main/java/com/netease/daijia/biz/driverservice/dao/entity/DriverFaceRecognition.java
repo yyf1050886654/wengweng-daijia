@@ -2,7 +2,7 @@ package com.netease.daijia.biz.driverservice.dao.entity;
 
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
-import com.netease.daijia.framework.starter.database.base.BaseDO;
+import com.netease.daijia.framework.starter.database.base.BaseEntity;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
@@ -11,7 +11,7 @@ import java.util.Date;
 @Data
 @Schema(description = "DriverFaceRecognition")
 @TableName("driver_face_recognition")
-public class DriverFaceRecognition extends BaseDO {
+public class DriverFaceRecognition extends BaseEntity {
 
 	private static final long serialVersionUID = 1L;
 

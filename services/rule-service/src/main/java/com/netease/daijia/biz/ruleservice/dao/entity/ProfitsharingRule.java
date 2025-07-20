@@ -1,0 +1,28 @@
+package com.netease.daijia.biz.ruleservice.dao.entity;
+
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableName;
+import com.netease.daijia.framework.starter.database.base.BaseEntity;
+import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.Data;
+
+@Data
+@Schema(description = "ProfitsharingRule")
+@TableName("profitsharing_rule")
+public class ProfitsharingRule extends BaseEntity {
+
+	private static final long serialVersionUID = 1L;
+
+    @Schema(description = "规则名称")
+	@TableField("name")
+	private String name;
+
+    @Schema(description = "规则代码")
+	@TableField("rule")
+	private String rule;
+
+    @Schema(description = "状态代码，1有效，2关闭")
+	@TableField("status")
+	private Integer status;
+
+}

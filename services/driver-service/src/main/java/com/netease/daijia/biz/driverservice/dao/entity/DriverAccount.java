@@ -2,17 +2,16 @@ package com.netease.daijia.biz.driverservice.dao.entity;
 
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
-import com.netease.daijia.framework.starter.database.base.BaseDO;
+import com.netease.daijia.framework.starter.database.base.BaseEntity;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
-import lombok.EqualsAndHashCode;
 
 import java.math.BigDecimal;
 
-@EqualsAndHashCode(callSuper = true)
 @Data
+@Schema(description = "DriverAccount")
 @TableName("driver_account")
-public class DriverAccount extends BaseDO {
+public class DriverAccount extends BaseEntity {
 
 	private static final long serialVersionUID = 1L;
 

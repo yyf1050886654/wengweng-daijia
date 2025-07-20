@@ -1,64 +1,83 @@
-/*
- * Licensed to the Apache Software Foundation (ASF) under one or more
- * contributor license agreements.  See the NOTICE file distributed with
- * this work for additional information regarding copyright ownership.
- * The ASF licenses this file to You under the Apache License, Version 2.0
- * (the "License"); you may not use this file except in compliance with
- * the License.  You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 package com.netease.daijia.framework.starter.convention.result;
 
-import lombok.Data;
-import lombok.experimental.Accessors;
 
-import java.io.Serial;
-import java.io.Serializable;
+import lombok.Data;
 
 /**
- * 全局返回对象
+ * 全局统一返回结果类
+ *
  */
 @Data
-@Accessors(chain = true)
-public class Result<T> implements Serializable {
+public class Result<T> {
 
-    @Serial
-    private static final long serialVersionUID = 5679018624309023727L;
+    //返回码
+    private Integer code;
 
-    /**
-     * 正确返回码
-     */
-    public static final String SUCCESS_CODE = "0";
-
-    /**
-     * 返回码
-     */
-    private String code;
-
-    /**
-     * 返回消息
-     */
+    //返回消息
     private String message;
 
-    /**
-     * 响应数据
-     */
+    //返回数据
     private T data;
 
-    /**
-     * 请求ID
-     */
-    private String requestId;
+    public Result(){}
 
-    public boolean isSuccess() {
-        return SUCCESS_CODE.equals(code);
+    // 返回数据
+    protected static <T> Result<T> build(T data) {
+        Result<T> result = new Result<T>();
+        if (data != null)
+            result.setData(data);
+        return result;
+    }
+
+    public static <T> Result<T> build(T body, Integer code, String message) {
+        Result<T> result = build(body);
+        result.setCode(code);
+        result.setMessage(message);
+        return result;
+    }
+
+    public static <T> Result<T> build(T body, ResultCodeEnum resultCodeEnum) {
+        Result<T> result = build(body);
+        result.setCode(resultCodeEnum.getCode());
+        result.setMessage(resultCodeEnum.getMessage());
+        return result;
+    }
+
+    public static<T> Result<T> ok(){
+        return Result.ok(null);
+    }
+
+    /**
+     * 操作成功
+     * @param data  baseCategory1List
+     * @param <T>
+     * @return
+     */
+    public static<T> Result<T> ok(T data){
+        return build(data, ResultCodeEnum.SUCCESS);
+    }
+
+    public static<T> Result<T> fail(){
+        return Result.fail(null);
+    }
+
+    /**
+     * 操作失败
+     * @param data
+     * @param <T>
+     * @return
+     */
+    public static<T> Result<T> fail(T data){
+        return build(data, ResultCodeEnum.FAIL);
+    }
+
+    public Result<T> message(String msg){
+        this.setMessage(msg);
+        return this;
+    }
+
+    public Result<T> code(Integer code){
+        this.setCode(code);
+        return this;
     }
 }

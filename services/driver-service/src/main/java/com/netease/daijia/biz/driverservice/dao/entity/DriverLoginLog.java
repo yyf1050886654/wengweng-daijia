@@ -2,14 +2,14 @@ package com.netease.daijia.biz.driverservice.dao.entity;
 
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
-import com.netease.daijia.framework.starter.database.base.BaseDO;
+import com.netease.daijia.framework.starter.database.base.BaseEntity;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 @Data
 @Schema(description = "DriverLoginLog")
 @TableName("driver_login_log")
-public class DriverLoginLog extends BaseDO {
+public class DriverLoginLog extends BaseEntity {
 
 	private static final long serialVersionUID = 1L;
 

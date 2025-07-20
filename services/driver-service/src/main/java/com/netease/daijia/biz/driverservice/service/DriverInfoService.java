@@ -9,11 +9,6 @@ import com.netease.daijia.biz.driverservice.dto.resp.DriverAuthInfoVo;
 import com.netease.daijia.biz.driverservice.dto.resp.DriverInfoVo;
 import com.netease.daijia.biz.driverservice.dto.resp.DriverLoginVo;
 
-/**
- * @author yangyifan
- * @description 司机信息服务层
- * @date 2025/6/28 20:41
- */
 public interface DriverInfoService extends IService<DriverInfo> {
     //小程序授权登录
     Long login(String code);

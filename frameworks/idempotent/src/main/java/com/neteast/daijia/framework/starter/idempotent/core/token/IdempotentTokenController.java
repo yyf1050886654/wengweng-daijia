@@ -18,7 +18,6 @@
 package com.neteast.daijia.framework.starter.idempotent.core.token;
 
 import com.netease.daijia.framework.starter.convention.result.Result;
-import com.netease.daijia.framework.starter.convention.result.Results;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;

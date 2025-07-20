@@ -1,0 +1,68 @@
+server:
+  port: 8504
+
+spring:
+  main:
+    allow-bean-definition-overriding: true
+  application:
+    name: daijia-driver${unique-name:}-service
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    driver-class-name: com.mysql.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/daijia_rule?useUnicode=true&characterEncoding=UTF-8&rewriteBatchedStatements=true&allowMultiQueries=true&serverTimezone=Asia/Shanghai
+    username: root
+    password: root
+    hikari:
+      connection-test-query: SELECT 1
+      connection-timeout: 60000
+      idle-timeout: 500000
+      max-lifetime: 540000
+      maximum-pool-size: 10
+      minimum-idle: 5
+      pool-name: GuliHikariPool
+  data:
+    redis:
+      host: 10.7.33.142
+      port: 6379
+      password: yangyifan
+  cloud:
+    nacos:
+      config:
+        server-addr: 10.7.33.142:8848
+        prefix: ${spring.application.name}
+        file-extension: yaml
+        namespace: ef324963-8af7-424b-a07f-139fd4760561
+        shared-configs:
+          - data-id: common-account.yaml
+            group: DEFAULT_GROUP
+            refresh: true
+      discovery:
+        server-addr: 10.7.33.142:8848
+        namespace: ef324963-8af7-424b-a07f-139fd4760561
+      password: nacos
+      username: nacos
+    sentinel:
+      transport:
+        dashboard: localhost:8686
+        port: 8719
+mybatis-plus:
+  global-config:
+    db-config:
+      logic-delete-field: delFlag
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+framework:
+  fastjson:
+    safa-mode: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+  metrics:
+    tags:
+      application: ${spring.application.name}
