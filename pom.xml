@@ -14,7 +14,7 @@
         <module>services</module>
         <module>web</module>
         <module>test</module>
-        <module>frameworks/idempotent</module>
+        <module>service-clients</module>
     </modules>
 
     <properties>

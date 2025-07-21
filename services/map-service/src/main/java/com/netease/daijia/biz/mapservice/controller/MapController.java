@@ -1,0 +1,34 @@
+package com.netease.daijia.biz.mapservice.controller;
+
+import com.netease.daijia.framework.starter.common.model.form.map.CalculateDrivingLineForm;
+import com.netease.daijia.framework.starter.common.model.vo.map.DrivingLineVo;
+import com.netease.daijia.biz.mapservice.service.MapService;
+import com.netease.daijia.framework.starter.convention.result.Result;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@Slf4j
+@Tag(name = "地图API接口管理")
+@RestController
+@RequestMapping("/map")
+@RequiredArgsConstructor
+@SuppressWarnings({"unchecked", "rawtypes"})
+public class MapController {
+
+    private final MapService mapService;
+
+    @Operation(summary = "计算驾驶线路")
+    @PostMapping("/calculateDrivingLine")
+    public Result<DrivingLineVo> calculateDrivingLine(@RequestBody CalculateDrivingLineForm
+                                                                  calculateDrivingLineForm) {
+        DrivingLineVo drivingLineVo = mapService.calculateDrivingLine(calculateDrivingLineForm);
+        return Result.ok(drivingLineVo);
+    }
+}
+

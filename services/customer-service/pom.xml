@@ -35,7 +35,7 @@
         </dependency>
         <dependency>
             <groupId>com.netease.daijia</groupId>
-            <artifactId>daijia-convention-spring-boot-starter</artifactId>
+            <artifactId>daijia-common-spring-boot-starter</artifactId>
             <version>${project.version}</version>
         </dependency>
         <dependency>
@@ -56,7 +56,6 @@
         <dependency>
             <groupId>com.github.binarywang</groupId>
             <artifactId>weixin-java-miniapp</artifactId>
-            <version>4.5.5.B</version>
         </dependency>
     </dependencies>
 </project>

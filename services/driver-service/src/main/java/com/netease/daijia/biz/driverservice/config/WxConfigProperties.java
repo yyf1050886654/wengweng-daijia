@@ -2,17 +2,12 @@ package com.netease.daijia.biz.driverservice.config;
 
 import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
-import org.springframework.context.annotation.Configuration;
+import org.springframework.stereotype.Component;
 
-/**
- * 微信小程序配置类
- * 具体配置见nacos->common-account.yaml
- * @author yangyifan
- */
+@Component
 @Data
-@Configuration
 @ConfigurationProperties(prefix = "wx.miniapp")
 public class WxConfigProperties {
-    private String appid;
+    private String appId;
     private String secret;
 }

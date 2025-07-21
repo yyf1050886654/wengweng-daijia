@@ -1,19 +1,14 @@
 package com.netease.daijia.biz.driverservice.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.netease.daijia.biz.driverservice.dao.entity.DriverInfo;
-import com.netease.daijia.biz.driverservice.dao.entity.DriverSet;
-import com.netease.daijia.biz.driverservice.dto.req.DriverFaceModelForm;
-import com.netease.daijia.biz.driverservice.dto.req.UpdateDriverAuthInfoForm;
-import com.netease.daijia.biz.driverservice.dto.resp.DriverAuthInfoVo;
-import com.netease.daijia.biz.driverservice.dto.resp.DriverInfoVo;
-import com.netease.daijia.biz.driverservice.dto.resp.DriverLoginVo;
+import com.netease.daijia.framework.starter.common.model.entity.driver.DriverInfo;
+import com.netease.daijia.framework.starter.common.model.entity.driver.DriverSet;
+import com.netease.daijia.framework.starter.common.model.form.driver.DriverFaceModelForm;
+import com.netease.daijia.framework.starter.common.model.form.driver.UpdateDriverAuthInfoForm;
+import com.netease.daijia.framework.starter.common.model.vo.driver.DriverAuthInfoVo;
+import com.netease.daijia.framework.starter.common.model.vo.driver.DriverInfoVo;
+import com.netease.daijia.framework.starter.common.model.vo.driver.DriverLoginVo;
 
-/**
- * @author yangyifan
- * @description 司机信息服务层
- * @date 2025/6/28 20:41
- */
 public interface DriverInfoService extends IService<DriverInfo> {
     //小程序授权登录
     Long login(String code);
