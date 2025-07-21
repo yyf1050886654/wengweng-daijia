@@ -14,7 +14,7 @@ import org.springframework.web.client.RestTemplate;
  */
 @SpringBootApplication
 @EnableDiscoveryClient
-@EnableFeignClients
+@EnableFeignClients("com.netease.daijia.client.*")
 public class MapServiceApplication {
     public static void main(String[] args) {
         SpringApplication.run(MapServiceApplication.class, args);
