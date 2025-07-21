@@ -20,7 +20,7 @@ public class CustomerInfoController {
 
 	@Operation(summary = "获取客户登录信息")
 	@GetMapping("/getCustomerLoginInfo/{customerId}")
-	public Result<CustomerLoginVo> getCustomerLoginInfo(@PathVariable Long customerId) {
+	public Result<CustomerLoginVo> getCustomerLoginInfo(@PathVariable("customerId") Long customerId) {
 		CustomerLoginVo customerLoginVo = customerInfoService.getCustomerInfo(customerId);
 		return Result.ok(customerLoginVo);
 	}
@@ -28,7 +28,7 @@ public class CustomerInfoController {
 	//微信小程序登录接口
 	@Operation(summary = "小程序授权登录")
 	@GetMapping("/login/{code}")
-	public Result<Long> login(@PathVariable String code) {
+	public Result<Long> login(@PathVariable("code") String code) {
 		return Result.ok(customerInfoService.login(code));
 	}
 
@@ -40,7 +40,7 @@ public class CustomerInfoController {
 
 	@Operation(summary = "获取客户OpenId")
 	@GetMapping("/getCustomerOpenId/{customerId}")
-	public Result<String> getCustomerOpenId(@PathVariable Long customerId) {
+	public Result<String> getCustomerOpenId(@PathVariable("customerId") Long customerId) {
 		return Result.ok(customerInfoService.getCustomerOpenId(customerId));
 	}
 }

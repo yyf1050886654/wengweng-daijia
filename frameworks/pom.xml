@@ -19,6 +19,8 @@
         <module>distributedid</module>
         <module>database</module>
         <module>common</module>
+        <module>idempotent</module>
+        <module>annotation</module>
     </modules>
 
 </project>

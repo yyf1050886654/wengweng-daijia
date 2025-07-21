@@ -96,7 +96,6 @@ public class CustomerServiceImpl implements CustomerService {
     //获取用户信息
     @Override
     public CustomerLoginVo getCustomerInfo(Long customerId) {
-
         //根据用户id进行远程调用 得到用户信息
         Result<CustomerLoginVo> customerLoginVoResult =
                 customerInfoFeignClient.getCustomerLoginInfo(customerId);
@@ -117,7 +116,7 @@ public class CustomerServiceImpl implements CustomerService {
     //更新用户微信手机号
     @Override
     public Boolean updateWxPhoneNumber(UpdateWxPhoneForm updateWxPhoneForm) {
-        Result<Boolean> booleanResult = customerInfoFeignClient.updateWxPhoneNumber(updateWxPhoneForm);
+//        Result<Boolean> booleanResult = customerInfoFeignClient.updateWxPhoneNumber(updateWxPhoneForm);
         return true;
     }
 

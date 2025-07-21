@@ -1,4 +1,4 @@
-package com.netease.daijia.framework.starter.database.base;
+package com.netease.daijia.framework.starter.common.model.entity.base;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;

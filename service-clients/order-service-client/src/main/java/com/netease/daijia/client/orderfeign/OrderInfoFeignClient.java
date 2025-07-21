@@ -194,5 +194,6 @@ public interface OrderInfoFeignClient {
      * @return
      */
     @GetMapping("/order/info/updateCouponAmount/{orderId}/{couponAmount}")
-    Result<Boolean> updateCouponAmount(@PathVariable Long orderId, @PathVariable BigDecimal couponAmount);
+    Result<Boolean> updateCouponAmount(@PathVariable("orderId") Long orderId,
+                                       @PathVariable("couponAmount") BigDecimal couponAmount);
 }

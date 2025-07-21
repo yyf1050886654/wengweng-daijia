@@ -2,7 +2,7 @@ package com.netease.daijia.framework.starter.common.model.entity.coupon;
 
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
-import com.netease.daijia.framework.starter.database.base.BaseEntity;
+import com.netease.daijia.framework.starter.common.model.entity.base.BaseEntity;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 

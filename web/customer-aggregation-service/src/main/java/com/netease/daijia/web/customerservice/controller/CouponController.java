@@ -1,5 +1,6 @@
 package com.netease.daijia.web.customerservice.controller;
 
+import com.netease.daijia.framework.starter.annotation.login.NetEaseLogin;
 import com.netease.daijia.framework.starter.common.model.vo.base.PageVo;
 import com.netease.daijia.framework.starter.common.model.vo.coupon.AvailableCouponVo;
 import com.netease.daijia.framework.starter.common.model.vo.coupon.NoReceiveCouponVo;
@@ -30,7 +31,7 @@ public class CouponController {
     private final CouponService couponService;
 
     @Operation(summary = "查询未领取优惠券分页列表")
-//    //@GuiguLogin
+    @NetEaseLogin
     @GetMapping("findNoReceivePage/{page}/{limit}")
     public Result<PageVo<NoReceiveCouponVo>> findNoReceivePage(
             @Parameter(name = "page", description = "当前页码", required = true)
@@ -44,7 +45,7 @@ public class CouponController {
     }
 
     @Operation(summary = "查询未使用优惠券分页列表")
-//    //@GuiguLogin
+    @NetEaseLogin
     @GetMapping("findNoUsePage/{page}/{limit}")
     public Result<PageVo<NoUseCouponVo>> findNoUsePage(
             @Parameter(name = "page", description = "当前页码", required = true)
@@ -58,7 +59,7 @@ public class CouponController {
     }
 
     @Operation(summary = "领取优惠券")
-//    //@GuiguLogin
+    @NetEaseLogin
     @GetMapping("/receive/{couponId}")
     public Result<Boolean> receive(@PathVariable Long couponId) {
         Long customerId = AuthContextHolder.getUserId();
@@ -66,7 +67,7 @@ public class CouponController {
     }
 
     @Operation(summary = "获取未使用的最佳优惠券信息")
-//    //@GuiguLogin
+    @NetEaseLogin
     @GetMapping("/findAvailableCoupon/{orderId}")
     public Result<List<AvailableCouponVo>> findAvailableCoupon(@PathVariable Long orderId) {
         Long customerId = AuthContextHolder.getUserId();
@@ -74,7 +75,7 @@ public class CouponController {
     }
 
     @Operation(summary = "查询已使用优惠券分页列表")
-//    //@GuiguLogin
+    @NetEaseLogin
     @GetMapping("findUsedPage/{page}/{limit}")
     public Result<PageVo<UsedCouponVo>> findUsedPage(
             @Parameter(name = "page", description = "当前页码", required = true)

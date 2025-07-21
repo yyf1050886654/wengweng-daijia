@@ -67,7 +67,7 @@ public interface LocationFeignClient {
      * @return
      */
     @GetMapping("/map/location/getOrderServiceLastLocation/{orderId}")
-    Result<OrderServiceLastLocationVo> getOrderServiceLastLocation(@PathVariable Long orderId);
+    Result<OrderServiceLastLocationVo> getOrderServiceLastLocation(@PathVariable("orderId") Long orderId);
 
     /**
      * 代驾服务：计算订单实际里程
@@ -75,6 +75,6 @@ public interface LocationFeignClient {
      * @return
      */
     @GetMapping("/map/location/calculateOrderRealDistance/{orderId}")
-    Result<BigDecimal> calculateOrderRealDistance(@PathVariable Long orderId);
+    Result<BigDecimal> calculateOrderRealDistance(@PathVariable("orderId") Long orderId);
 
 }

@@ -5,6 +5,8 @@ import com.alibaba.fastjson.JSONObject;
 import com.netease.daijia.biz.dispatchservice.mapper.OrderJobMapper;
 import com.netease.daijia.biz.dispatchservice.service.NewOrderService;
 import com.netease.daijia.biz.dispatchservice.xxl.client.XxlJobClient;
+import com.netease.daijia.client.mapservice.LocationFeignClient;
+import com.netease.daijia.client.orderfeign.OrderInfoFeignClient;
 import com.netease.daijia.framework.starter.common.constants.RedisConstant;
 import com.netease.daijia.framework.starter.common.model.entity.dispatch.OrderJob;
 import com.netease.daijia.framework.starter.common.model.enums.OrderStatus;

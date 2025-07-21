@@ -1,5 +1,6 @@
 package com.netease.daijia.web.customerservice.controller;
 
+import com.netease.daijia.framework.starter.annotation.login.NetEaseLogin;
 import com.netease.daijia.framework.starter.common.model.form.customer.UpdateWxPhoneForm;
 import com.netease.daijia.framework.starter.common.model.vo.customer.CustomerLoginVo;
 import com.netease.daijia.framework.starter.common.util.AuthContextHolder;
@@ -22,7 +23,7 @@ public class CustomerController {
     private final CustomerService customerInfoService;
 
     @Operation(summary = "获取客户登录信息")
-//    //@GuiguLogin
+    @NetEaseLogin
     @GetMapping("/getCustomerLoginInfo")
     public Result<CustomerLoginVo> getCustomerLoginInfo() {
 
@@ -57,7 +58,7 @@ public class CustomerController {
     }
 
     @Operation(summary = "更新用户微信手机号")
-//    //@GuiguLogin
+    @NetEaseLogin
     @PostMapping("/updateWxPhone")
     public Result updateWxPhone(@RequestBody UpdateWxPhoneForm updateWxPhoneForm) {
         updateWxPhoneForm.setCustomerId(AuthContextHolder.getUserId());

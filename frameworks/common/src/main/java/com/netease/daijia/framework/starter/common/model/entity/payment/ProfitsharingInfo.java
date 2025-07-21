@@ -1,6 +1,6 @@
 package com.netease.daijia.framework.starter.common.model.entity.payment;
 
-import com.netease.daijia.framework.starter.database.base.BaseEntity;
+import com.netease.daijia.framework.starter.common.model.entity.base.BaseEntity;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
 import io.swagger.v3.oas.annotations.media.Schema;

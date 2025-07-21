@@ -1,6 +1,6 @@
 package com.netease.daijia.framework.starter.common.model.entity.customer;
 
-import com.netease.daijia.framework.starter.database.base.BaseEntity;
+import com.netease.daijia.framework.starter.common.model.entity.base.BaseEntity;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
