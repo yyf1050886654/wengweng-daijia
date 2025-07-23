@@ -1,5 +1,6 @@
 package com.netease.daijia.web.driverservice.controller;
 
+import com.netease.daijia.framework.starter.annotation.login.NetEaseLogin;
 import com.netease.daijia.framework.starter.common.model.vo.driver.CosUploadVo;
 import com.netease.daijia.framework.starter.convention.result.Result;
 import com.netease.daijia.web.driverservice.service.CosService;
@@ -23,7 +24,7 @@ public class CosController {
 
     //文件上传接口
     @Operation(summary = "上传")
-    ////@GuiguLogin
+    @NetEaseLogin
     @PostMapping("/upload")
     public Result<CosUploadVo> upload(@RequestPart("file") MultipartFile file,
                                       @RequestParam(name = "path",defaultValue = "auth") String path) {

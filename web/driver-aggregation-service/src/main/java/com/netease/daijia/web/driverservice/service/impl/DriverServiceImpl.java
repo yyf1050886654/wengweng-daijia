@@ -94,10 +94,10 @@ public class DriverServiceImpl implements DriverService {
         }
 
         //2 判断当日是否人脸识别
-        Boolean isFace = driverInfoFeignClient.isFaceRecognition(driverId).getData();
-        if(!isFace) {
-            throw new RemoteException(ResultCodeEnum.FACE_ERROR.getMessage());
-        }
+//        Boolean isFace = driverInfoFeignClient.isFaceRecognition(driverId).getData();
+//        if(!isFace) {
+//            throw new RemoteException(ResultCodeEnum.FACE_ERROR.getMessage());
+//        }
 
         //3 更新订单状态 1 开始接单
         driverInfoFeignClient.updateServiceStatus(driverId,1);

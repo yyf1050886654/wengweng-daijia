@@ -1,5 +1,6 @@
 package com.netease.daijia.web.driverservice.controller;
 
+import com.netease.daijia.framework.starter.annotation.login.NetEaseLogin;
 import com.netease.daijia.framework.starter.common.model.form.map.CalculateDrivingLineForm;
 import com.netease.daijia.framework.starter.common.model.form.order.OrderFeeForm;
 import com.netease.daijia.framework.starter.common.model.form.order.StartDriveForm;
@@ -32,14 +33,14 @@ public class OrderController {
     private final OrderService orderService;
 
     @Operation(summary = "查询订单状态")
-    //@GuiguLogin
+    @NetEaseLogin
     @GetMapping("/getOrderStatus/{orderId}")
     public Result<Integer> getOrderStatus(@PathVariable Long orderId) {
         return Result.ok(orderService.getOrderStatus(orderId));
     }
 
     @Operation(summary = "查询司机新订单数据")
-    //@GuiguLogin
+    @NetEaseLogin
     @GetMapping("/findNewOrderQueueData")
     public Result<List<NewOrderDataVo>> findNewOrderQueueData() {
         Long driverId = AuthContextHolder.getUserId();
@@ -47,7 +48,7 @@ public class OrderController {
     }
 
     @Operation(summary = "司机抢单")
-    //@GuiguLogin
+    @NetEaseLogin
     @GetMapping("/robNewOrder/{orderId}")
     public Result<Boolean> robNewOrder(@PathVariable Long orderId) {
         Long driverId = AuthContextHolder.getUserId();
@@ -55,7 +56,7 @@ public class OrderController {
     }
 
     @Operation(summary = "司机端查找当前订单")
-    //@GuiguLogin
+    @NetEaseLogin
     @GetMapping("/searchDriverCurrentOrder")
     public Result<CurrentOrderInfoVo> searchDriverCurrentOrder() {
         Long driverId = AuthContextHolder.getUserId();
@@ -63,7 +64,7 @@ public class OrderController {
     }
 
     @Operation(summary = "获取订单账单详细信息")
-    //@GuiguLogin
+    @NetEaseLogin
     @GetMapping("/getOrderInfo/{orderId}")
     public Result<OrderInfoVo> getOrderInfo(@PathVariable Long orderId) {
         Long driverId = AuthContextHolder.getUserId();
@@ -71,14 +72,14 @@ public class OrderController {
     }
 
     @Operation(summary = "计算最佳驾驶线路")
-    //@GuiguLogin
+    @NetEaseLogin
     @PostMapping("/calculateDrivingLine")
     public Result<DrivingLineVo> calculateDrivingLine(@RequestBody CalculateDrivingLineForm calculateDrivingLineForm) {
         return Result.ok(orderService.calculateDrivingLine(calculateDrivingLineForm));
     }
 
     @Operation(summary = "司机到达代驾起始地点")
-    //@GuiguLogin
+    @NetEaseLogin
     @GetMapping("/driverArriveStartLocation/{orderId}")
     public Result<Boolean> driverArriveStartLocation(@PathVariable Long orderId) {
         Long driverId = AuthContextHolder.getUserId();
@@ -86,7 +87,7 @@ public class OrderController {
     }
 
     @Operation(summary = "更新代驾车辆信息")
-    //@GuiguLogin
+    @NetEaseLogin
     @PostMapping("/updateOrderCart")
     public Result<Boolean> updateOrderCart(@RequestBody UpdateOrderCartForm updateOrderCartForm) {
         Long driverId = AuthContextHolder.getUserId();
@@ -95,7 +96,7 @@ public class OrderController {
     }
 
     @Operation(summary = "开始代驾服务")
-    //@GuiguLogin
+    @NetEaseLogin
     @PostMapping("/startDrive")
     public Result<Boolean> startDrive(@RequestBody StartDriveForm startDriveForm) {
         Long driverId = AuthContextHolder.getUserId();
@@ -104,7 +105,7 @@ public class OrderController {
     }
 
     @Operation(summary = "结束代驾服务更新订单账单")
-    //@GuiguLogin
+    @NetEaseLogin
     @PostMapping("/endDrive")
     public Result<Boolean> endDrive(@RequestBody OrderFeeForm orderFeeForm) {
         Long driverId = AuthContextHolder.getUserId();
@@ -113,7 +114,7 @@ public class OrderController {
     }
 
     @Operation(summary = "获取司机订单分页列表")
-    //@GuiguLogin
+    @NetEaseLogin
     @GetMapping("findDriverOrderPage/{page}/{limit}")
     public Result<PageVo> findDriverOrderPage(
             @Parameter(name = "page", description = "当前页码", required = true)
@@ -127,7 +128,7 @@ public class OrderController {
     }
 
     @Operation(summary = "司机发送账单信息")
-    //@GuiguLogin
+    @NetEaseLogin
     @GetMapping("/sendOrderBillInfo/{orderId}")
     public Result<Boolean> sendOrderBillInfo(@PathVariable Long orderId) {
         Long driverId = AuthContextHolder.getUserId();

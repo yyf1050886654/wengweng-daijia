@@ -1,5 +1,6 @@
 package com.netease.daijia.web.driverservice.controller;
 
+import com.netease.daijia.framework.starter.annotation.login.NetEaseLogin;
 import com.netease.daijia.framework.starter.common.model.form.map.OrderServiceLocationForm;
 import com.netease.daijia.framework.starter.common.model.form.map.UpdateDriverLocationForm;
 import com.netease.daijia.framework.starter.common.model.form.map.UpdateOrderLocationForm;
@@ -28,7 +29,7 @@ public class LocationController {
     private final LocationService locationService;
 
     @Operation(summary = "开启接单服务：更新司机经纬度位置")
-    //@GuiguLogin
+    @NetEaseLogin
     @PostMapping("/updateDriverLocation")
     public Result<Boolean> updateDriverLocation(@RequestBody UpdateDriverLocationForm updateDriverLocationForm) {
         Long driverId = AuthContextHolder.getUserId();//司机id
@@ -37,7 +38,7 @@ public class LocationController {
     }
 
     @Operation(summary = "司机赶往代驾起始点：更新订单位置到Redis缓存")
-    //@GuiguLogin
+    @NetEaseLogin
     @PostMapping("/updateOrderLocationToCache")
     public Result updateOrderLocationToCache(@RequestBody UpdateOrderLocationForm updateOrderLocationForm) {
         return Result.ok(locationService.updateOrderLocationToCache(updateOrderLocationForm));

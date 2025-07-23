@@ -13,9 +13,11 @@ import org.apache.ibatis.annotations.Param;
 public interface OrderInfoMapper extends BaseMapper<OrderInfo> {
 
     ////获取乘客订单分页列表
-    IPage<OrderListVo> selectCustomerOrderPage(Page<OrderInfo> pageParam, Long customerId);
+    IPage<OrderListVo> selectCustomerOrderPage(Page<OrderInfo> pageParam,
+                                               @Param("customerId") Long customerId);
 
-    IPage<OrderListVo> selectDriverOrderPage(Page<OrderInfo> pageParam, Long driverId);
+    IPage<OrderListVo> selectDriverOrderPage(Page<OrderInfo> pageParam,
+                                             @Param("driverId") Long driverId);
 
     OrderPayVo selectOrderPayVo(@Param("orderNo") String orderNo,
                                 @Param("customerId") Long customerId);

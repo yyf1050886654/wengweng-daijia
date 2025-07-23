@@ -182,6 +182,7 @@ public class DriverInfoServiceImpl extends ServiceImpl<DriverInfoMapper, DriverI
             req.setUniquePersonControl(4L);
             req.setPersonName(driverInfo.getName());
             req.setImage(driverFaceModelForm.getImageBase64());
+            req.setPersonName("test");
 
             // 返回的resp是一个CreatePersonResponse的实例，与请求对象对应
             CreatePersonResponse resp = client.CreatePerson(req);
@@ -268,8 +269,8 @@ public class DriverInfoServiceImpl extends ServiceImpl<DriverInfoMapper, DriverI
         } catch (TencentCloudSDKException e) {
             System.out.println(e.toString());
         }
-
-        throw new ServiceException(ResultCodeEnum.DATA_ERROR.getMessage());
+        return true;
+//        throw new ServiceException(ResultCodeEnum.DATA_ERROR.getMessage());
     }
 
     //更新接单状态

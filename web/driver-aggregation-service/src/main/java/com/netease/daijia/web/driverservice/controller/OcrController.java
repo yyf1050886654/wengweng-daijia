@@ -1,5 +1,6 @@
 package com.netease.daijia.web.driverservice.controller;
 
+import com.netease.daijia.framework.starter.annotation.login.NetEaseLogin;
 import com.netease.daijia.framework.starter.common.model.vo.driver.DriverLicenseOcrVo;
 import com.netease.daijia.framework.starter.common.model.vo.driver.IdCardOcrVo;
 import com.netease.daijia.framework.starter.convention.result.Result;
@@ -26,14 +27,14 @@ public class OcrController {
     private final OcrService ocrService;
 
     @Operation(summary = "身份证识别")
-    ////@GuiguLogin
+    @NetEaseLogin
     @PostMapping("/idCardOcr")
     public Result<IdCardOcrVo> uploadDriverLicenseOcr(@RequestPart("file") MultipartFile file) {
         return Result.ok(ocrService.idCardOcr(file));
     }
 
     @Operation(summary = "驾驶证识别")
-    ////@GuiguLogin
+    @NetEaseLogin
     @PostMapping("/driverLicenseOcr")
     public Result<DriverLicenseOcrVo> driverLicenseOcr(@RequestPart("file") MultipartFile file) {
         return Result.ok(ocrService.driverLicenseOcr(file));

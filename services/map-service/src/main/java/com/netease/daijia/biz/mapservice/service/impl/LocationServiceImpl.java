@@ -57,9 +57,9 @@ public class LocationServiceImpl implements LocationService {
         Point point = new Point(updateDriverLocationForm.getLongitude().doubleValue(),
                                 updateDriverLocationForm.getLatitude().doubleValue());
         //添加到redis里面
-        redisTemplate.opsForGeo().add(RedisConstant.DRIVER_GEO_LOCATION,
-                                      point,
-                                      updateDriverLocationForm.getDriverId().toString());
+        Long add = redisTemplate.opsForGeo().add(RedisConstant.DRIVER_GEO_LOCATION,
+                point,
+                updateDriverLocationForm.getDriverId().toString());
         return true;
     }
 
