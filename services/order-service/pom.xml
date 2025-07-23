@@ -32,6 +32,12 @@
 
         <dependency>
             <groupId>com.netease.daijia</groupId>
+            <artifactId>daijia-idempotent-spring-boot-starter</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.netease.daijia</groupId>
             <artifactId>daijia-cache-spring-boot-starter</artifactId>
             <version>${project.version}</version>
         </dependency>
@@ -45,6 +51,13 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-mongodb</artifactId>
         </dependency>
+
+        <!--rocketmq-->
+        <dependency>
+            <groupId>org.apache.rocketmq</groupId>
+            <artifactId>rocketmq-spring-boot-starter</artifactId>
+        </dependency>
+
     </dependencies>
 
 </project>

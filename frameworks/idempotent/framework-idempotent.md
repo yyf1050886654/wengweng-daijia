@@ -1,7 +1,7 @@
 # framework-idempotent
-## 注解与aop[[IdempotentAspect.java](src/main/java/com/neteast/daijia/framework/starter/idempotent/core/IdempotentAspect.java)]
+## 注解与aop[[IdempotentAspect.java](src/main/java/com/netease/daijia/framework/starter/idempotent/core/IdempotentAspect.java)]
 纯八股，不多赘述
-## 简单工厂模式[[IdempotentExecuteHandlerFactory.java](src/main/java/com/neteast/daijia/framework/starter/idempotent/core/IdempotentExecuteHandlerFactory.java)]
+## 简单工厂模式[[IdempotentExecuteHandlerFactory.java](src/main/java/com/netease/daijia/framework/starter/idempotent/core/IdempotentExecuteHandlerFactory.java)]
 注解使用场景有很多，场景和方法组合起来有五种，这里用简单工厂switch就可以了
 ```
 switch (scene) {
@@ -21,7 +21,7 @@ switch (scene) {
 }
 ```
 ## 【重要】幂等解决方案
-### 分布式锁[[IdempotentParamExecuteHandler.java](src/main/java/com/neteast/daijia/framework/starter/idempotent/core/param/IdempotentParamExecuteHandler.java)]
+### 分布式锁[[IdempotentParamExecuteHandler.java](src/main/java/com/netease/daijia/framework/starter/idempotent/core/param/IdempotentParamExecuteHandler.java)]
 同一个接口，先用反射拿到servletPath和入参，再结合jwt去拿到用户id，用这两者就能保证分布式锁key的唯一性。aop逻辑around，处理后或者抛出异常了都要释放分布式锁。
 
 我个人觉得分布式锁这种方法无法处理所有的情况：仅依赖分布式锁无法覆盖“请求间隔大于处理时间”的场景，当第一个请求处理完成并释放锁后，第二个相同参数的请求才到达，此时锁已释放，系统无法识别这是重复请求。
@@ -55,7 +55,7 @@ public void postProcessing() {
     }
 }
 ```
-### token[[IdempotentTokenExecuteHandler.java](src/main/java/com/neteast/daijia/framework/starter/idempotent/core/token/IdempotentTokenExecuteHandler.java)]
+### token[[IdempotentTokenExecuteHandler.java](src/main/java/com/netease/daijia/framework/starter/idempotent/core/token/IdempotentTokenExecuteHandler.java)]
 在用户的一个会话刚开始的时候去请求一个token，同时后端在redis里面缓存这个token，前端以后的每次请求都带上这个。幂等处理进入业务之前尝试删除redis中这个token，肯定只能删除成功一次，以此来达到幂等。
 
 这个方式也有缺点，如果一个会话内有多个接口要进行幂等处理怎么办。最好是按照业务一次缓存多个token，但是配置成一个注解来说这种有点困难了，可能需要单独处理。
@@ -83,7 +83,7 @@ public void handler(IdempotentParamWrapper wrapper) {
     }
 }
 ```
-### 状态机驱动幂等[[IdempotentSpELByMQExecuteHandler.java](src/main/java/com/neteast/daijia/framework/starter/idempotent/core/spel/IdempotentSpELByMQExecuteHandler.java)]
+### 状态机驱动幂等[[IdempotentSpELByMQExecuteHandler.java](src/main/java/com/netease/daijia/framework/starter/idempotent/core/spel/IdempotentSpELByMQExecuteHandler.java)]
 这里主要讲mq中的幂等，学习成分偏多，一般重复消费mq应该有相关的处理方法，例如手动ack。这里用aop做兜底。
 
 处理方式有点像有状态的分布式锁，在业务代码执行前去缓存一个消费中状态，setIfAbsent（如果不存在这个键就缓存，否则返回false），消费中和消费结束两种状态都会返回false，如果是消费结束那直接跳过，完成幂等；如果还在消费，那就抛一个异常，方便rocketmq重新投递重新消费。

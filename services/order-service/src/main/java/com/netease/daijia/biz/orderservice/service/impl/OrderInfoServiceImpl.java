@@ -1,5 +1,8 @@
 package com.netease.daijia.biz.orderservice.service.impl;
 
+import com.alibaba.fastjson2.JSON;
+import com.netease.daijia.biz.orderservice.mq.event.DelayCloseOrderEvent;
+import com.netease.daijia.biz.orderservice.mq.producer.DelayCloseOrderSendProduce;
 import com.netease.daijia.framework.starter.common.constants.RedisConstant;
 import com.netease.daijia.framework.starter.common.model.entity.order.OrderBill;
 import com.netease.daijia.framework.starter.common.model.entity.order.OrderInfo;
@@ -24,8 +27,9 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.netease.daijia.framework.starter.convention.exception.ServiceException;
 import com.netease.daijia.framework.starter.convention.result.ResultCodeEnum;
 import lombok.RequiredArgsConstructor;
-import org.redisson.api.RBlockingQueue;
-import org.redisson.api.RDelayedQueue;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.rocketmq.client.producer.SendResult;
+import org.apache.rocketmq.client.producer.SendStatus;
 import org.redisson.api.RLock;
 import org.redisson.api.RedissonClient;
 import org.springframework.beans.BeanUtils;
@@ -34,9 +38,11 @@ import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.Objects;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 @SuppressWarnings({"unchecked", "rawtypes"})
@@ -48,6 +54,7 @@ public class OrderInfoServiceImpl extends ServiceImpl<OrderInfoMapper, OrderInfo
     private final RedissonClient redissonClient;
     private final OrderBillMapper orderBillMapper;
     private final OrderProfitsharingMapper orderProfitsharingMapper;
+    private final DelayCloseOrderSendProduce delayCloseOrderSendProduce;
 
     //乘客下单
     @Override
@@ -78,20 +85,25 @@ public class OrderInfoServiceImpl extends ServiceImpl<OrderInfoMapper, OrderInfo
 
     //生成订单之后，发送延迟消息
     private void sendDelayMessage(Long orderId) {
-        try{
-            //1 创建队列
-            RBlockingQueue<Object> blockingDueue = redissonClient.getBlockingQueue("queue_cancel");
-
-            //2 把创建队列放到延迟队列里面
-            RDelayedQueue<Object> delayedQueue = redissonClient.getDelayedQueue(blockingDueue);
-
-            //3 发送消息到延迟队列里面
-            //设置过期时间
-            delayedQueue.offer(orderId.toString(),15,TimeUnit.MINUTES);
-
-        }catch (Exception e) {
-            e.printStackTrace();
-            throw new ServiceException(ResultCodeEnum.DATA_ERROR.getMessage());
+        // 为什么延时关闭订单的消息不放入事务中？
+        // 核心原因是为了最大程度减少数据库事务的执行时间。如果事务长时间占用数据库连接资源，会导致数据库整体性能下降，进而影响系统的吞吐量
+        // 额外再说一点：除去非必要场景，事务里最好只有增删改的数据库事务操作，缓存、消息队列以及文件等都不要出现在事务里
+        SendResult sendResult = null;
+        try {
+            // 发送 RocketMQ 延时消息，指定时间后取消订单
+            DelayCloseOrderEvent delayCloseOrderEvent = DelayCloseOrderEvent.builder()
+                    .orderId(orderId)
+                    .build();
+            sendResult = delayCloseOrderSendProduce.sendMessage(delayCloseOrderEvent);
+            if (!Objects.equals(sendResult.getSendStatus(), SendStatus.SEND_OK)) {
+                throw new ServiceException("投递延迟关闭订单消息队列失败");
+            }
+        } catch (Throwable ex) {
+            log.error("延迟关闭订单消息队列发送错误，消息参数：{}", JSON.toJSONString(sendResult), ex);
+            // 为什么消息发送失败不需要抛异常终止业务流程？
+            // 因为延迟关闭订单属于非核心的旁路逻辑，其失败不应影响用户的主要业务流程（如购买流程）
+            // 为避免因旁路逻辑失败而影响核心业务，我们可以在这里加入报警机制
+            // 此外，消息队列通常具备高可用性，或者可以在此实现一套消息队列的降级方案来保障流程的顺畅
         }
     }
 
@@ -461,13 +473,12 @@ public class OrderInfoServiceImpl extends ServiceImpl<OrderInfoMapper, OrderInfo
         //orderId查询订单信息
         OrderInfo orderInfo = orderInfoMapper.selectById(orderId);
         //判断
-        if(orderInfo.getStatus()==OrderStatus.WAITING_ACCEPT.getStatus()) {
+        if(Objects.equals(orderInfo.getStatus(), OrderStatus.WAITING_ACCEPT.getStatus())) {
             //修改订单状态：取消状态
             orderInfo.setStatus(OrderStatus.CANCEL_ORDER.getStatus());
             int rows = orderInfoMapper.updateById(orderInfo);
             if(rows == 1) {
                 //删除接单标识
-
                 redisTemplate.delete(RedisConstant.ORDER_ACCEPT_MARK);
             }
         }
